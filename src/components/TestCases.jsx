@@ -8,6 +8,7 @@ const TestCases = () => {
     const [isAdding, setIsAdding] = useState(false);
     const [newTC, setNewTC] = useState({
         title: '',
+        description: '',
         requirementId: '',
         steps: '',
         expectedResult: '',
@@ -17,6 +18,7 @@ const TestCases = () => {
     const [editingTC, setEditingTC] = useState(null);
     const [editData, setEditData] = useState({
         title: '',
+        description: '',
         requirementId: '',
         steps: '',
         expectedResult: '',
@@ -34,7 +36,7 @@ const TestCases = () => {
         if (!newTC.title || !newTC.requirementId) return;
         try {
             await addTestCase(newTC);
-            setNewTC({ title: '', requirementId: '', steps: '', expectedResult: '', actualResult: '', priority: 'Medium' });
+            setNewTC({ title: '', description: '', requirementId: '', steps: '', expectedResult: '', actualResult: '', priority: 'Medium' });
             setIsAdding(false);
             showToast('Test case created successfully!');
         } catch (error) {
@@ -46,6 +48,7 @@ const TestCases = () => {
         setEditingTC(tc);
         setEditData({
             title: tc.title,
+            description: tc.description || '',
             requirementId: tc.requirementId,
             steps: tc.steps || '',
             expectedResult: tc.expectedResult || '',
@@ -68,7 +71,7 @@ const TestCases = () => {
 
     const handleCancelEdit = () => {
         setEditingTC(null);
-        setEditData({ title: '', requirementId: '', steps: '', expectedResult: '', actualResult: '', priority: 'Medium' });
+        setEditData({ title: '', description: '', requirementId: '', steps: '', expectedResult: '', actualResult: '', priority: 'Medium' });
     };
 
     const handleDelete = async (id) => {
@@ -129,6 +132,17 @@ const TestCases = () => {
                                 onChange={e => setNewTC({ ...newTC, title: e.target.value })}
                                 placeholder="e.g., Verify valid login"
                                 required
+                            />
+                        </div>
+
+                        <div className="form-group">
+                            <label className="form-label">Description</label>
+                            <textarea
+                                className="input"
+                                value={newTC.description}
+                                onChange={e => setNewTC({ ...newTC, description: e.target.value })}
+                                placeholder="Brief description of the test case"
+                                style={{ minHeight: '60px' }}
                             />
                         </div>
 
@@ -219,6 +233,17 @@ const TestCases = () => {
                                     value={editData.title}
                                     onChange={e => setEditData({ ...editData, title: e.target.value })}
                                     required
+                                />
+                            </div>
+
+                            <div className="form-group">
+                                <label className="form-label">Description</label>
+                                <textarea
+                                    className="input"
+                                    value={editData.description}
+                                    onChange={e => setEditData({ ...editData, description: e.target.value })}
+                                    placeholder="Brief description of the test case"
+                                    style={{ minHeight: '60px' }}
                                 />
                             </div>
 
